@@ -42,12 +42,12 @@ function App(props) {
     setTasks(remainingTasks);
   }
 
-  function editTask(id, newName) {
+  function editTask(id, taskData) {
     const editedTaskList = tasks.map((task) => {
       // if this task has the same ID as the edited task
       if (id === task.id) {
         // Copy the task and update its name
-        return { ...task, name: newName };
+        return { ...task, ...taskData};
       }
       // Return the original task if it's not the edited task
       return task;
@@ -63,6 +63,10 @@ function App(props) {
         name={task.name}
         completed={task.completed}
         key={task.id}
+
+        date={task.date}
+        category={task.category}
+
         toggleTaskCompleted={toggleTaskCompleted}
         deleteTask={deleteTask}
         editTask={editTask}
@@ -78,8 +82,8 @@ function App(props) {
     />
   ));
 
-  function addTask(name) {
-    const newTask = { id: "todo-" + nanoid(), name: name, completed: false };
+  function addTask(taskData) {
+    const newTask = { id: "todo-" + nanoid(), ...taskData, completed: false };
     setTasks([...tasks, newTask]);
   }
 
@@ -97,7 +101,7 @@ function App(props) {
 
   return (
     <div className="todoapp stack-large">
-      <h1>TodoMatic</h1>
+      <h1>Why not Today?</h1>
       <Form addTask={addTask} />
       <div className="filters btn-group stack-exception">{filterList}</div>
       <h2 id="list-heading" tabIndex="-1" ref={listHeadingRef}>
