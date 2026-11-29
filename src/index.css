@@ -294,3 +294,83 @@ body {
   opacity: 1;
 }
 /* End checkbox styles */
+.c-cb {
+  display: block;
+  width: 100%;
+  padding-left: 40px;
+  position: relative;
+}
+
+.todo-label {
+  display: flex !important;
+  align-items: center;
+  gap: 3rem;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  padding: 8px 15px 5px;
+}
+
+.todo-category {
+  display: inline-block;
+  border: 1px solid #777;
+  border-radius: 20px;
+  padding: 0.3rem 1rem;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.todo-name {
+  font-size: 1.8rem;
+}
+
+.todo-date {
+  font-size: 1.3rem;
+  color: #666;
+  flex-shrink: 0;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.2rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  font-weight: bold;
+  margin-bottom: 0.7rem;
+  font-size: 1.5rem;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 1.2rem;
+  border: 2px solid #555;
+  border-radius: 0;
+  background: white;
+  font-size: 1.5rem;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: 2px solid #191919;
+}
+
+.btn__primary {
+  width: 100%;
+  padding: 1.5rem;
+  background: #191919;
+  color: white;
+  font-weight: bold;
+}
+
+@media screen and (max-width: 620px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
