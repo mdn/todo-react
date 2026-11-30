@@ -3,6 +3,7 @@ import Form from "./components/Form";
 import FilterButton from "./components/FilterButton";
 import Todo from "./components/Todo";
 import { nanoid } from "nanoid";
+import SearchBar from "./components/SearchBar";
 
 function usePrevious(value) {
   const ref = useRef(null);
@@ -23,6 +24,9 @@ const FILTER_NAMES = Object.keys(FILTER_MAP);
 function App(props) {
   const [tasks, setTasks] = useState(props.tasks);
   const [filter, setFilter] = useState("All");
+  const[searchQuery, setSearchQuery] = useState("");
+
+  const keyword = searchQuery.trim().toLowerCase();
 
   function toggleTaskCompleted(id) {
     const updatedTasks = tasks.map((task) => {
@@ -57,6 +61,7 @@ function App(props) {
 
   const taskList = tasks
     ?.filter(FILTER_MAP[filter])
+    .filter((task)=>task.name.toLowerCase().includes(keyword))
     .map((task) => (
       <Todo
         id={task.id}
@@ -103,6 +108,7 @@ function App(props) {
     <div className="todoapp stack-large">
       <h1>Why not Today?</h1>
       <Form addTask={addTask} />
+      <SearchBar query={searchQuery} onSearch={setSearchQuery} />
       <div className="filters btn-group stack-exception">{filterList}</div>
       <h2 id="list-heading" tabIndex="-1" ref={listHeadingRef}>
         {headingText}
