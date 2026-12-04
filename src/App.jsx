@@ -20,11 +20,22 @@ const FILTER_MAP = {
 };
 
 const FILTER_NAMES = Object.keys(FILTER_MAP);
+const CATEGORY_NAMES = [
+  "All",
+  "시험",
+  "퀴즈",
+  "과제",
+  "팀플",
+  "발표",
+  "기타",
+];
 
 function App(props) {
   const [tasks, setTasks] = useState(props.tasks);
   const [filter, setFilter] = useState("All");
-  const[searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [category, setCategory] = useState("All");
+  const [sortByDeadline, setSortByDeadline] = useState(false);
 
   const keyword = searchQuery.trim().toLowerCase();
 
@@ -51,7 +62,7 @@ function App(props) {
       // if this task has the same ID as the edited task
       if (id === task.id) {
         // Copy the task and update its name
-        return { ...task, ...taskData};
+        return { ...task, ...taskData };
       }
       // Return the original task if it's not the edited task
       return task;
@@ -61,7 +72,14 @@ function App(props) {
 
   const taskList = tasks
     ?.filter(FILTER_MAP[filter])
-    .filter((task)=>task.name.toLowerCase().includes(keyword))
+    .filter((task) => task.name.toLowerCase().includes(keyword))
+     .filter((task) => category === "All" || task.category === category)
+  .sort((a, b) => {
+    if (!sortByDeadline) return 0;
+    if (!a.date) return 1;
+    if (!b.date) return -1;
+    return new Date(a.date) - new Date(b.date);
+  })
     .map((task) => (
       <Todo
         id={task.id}
@@ -110,6 +128,28 @@ function App(props) {
       <Form addTask={addTask} />
       <SearchBar query={searchQuery} onSearch={setSearchQuery} />
       <div className="filters btn-group stack-exception">{filterList}</div>
+        <div className="filters btn-group stack-exception">
+        <button
+          type="button"
+          className="btn toggle-btn"
+          aria-pressed={sortByDeadline}
+          onClick={() => setSortByDeadline(!sortByDeadline)}
+        >
+          D-day
+        </button>
+
+        {CATEGORY_NAMES.filter((name) => name !== "All").map((name) => (
+          <button
+            type="button"
+            className="btn toggle-btn"
+            key={name}
+            aria-pressed={category === name}
+            onClick={() => setCategory(category === name ? "All" : name)}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
       <h2 id="list-heading" tabIndex="-1" ref={listHeadingRef}>
         {headingText}
       </h2>
