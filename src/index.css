@@ -374,3 +374,92 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+.info-row {
+  display: flex;
+  gap: 1.2rem;
+  align-items: stretch;
+}
+.info-card {
+  flex: 1 1 0;
+  min-width: 0;
+  border: 2px solid #4d4d4d;
+  border-radius: 8px;
+  padding: 1.4rem 1.6rem;
+  font-size: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+.info-card h2 {
+  margin: 0 0 1rem;
+  font-size: 1.7rem;
+}
+.info-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.info-card li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0;
+  border-top: 1px solid #e5e5e5;
+}
+.info-card li strong {
+  font-size: 1.3rem;
+  border: 1.5px solid #4d4d4d;
+  border-radius: 999px;
+  padding: 0.1rem 0.8rem;
+}
+.semester-end {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: auto 0 0;
+  padding: 0.8rem 1rem;
+  background: #1a1a1a;
+  color: #fff;
+  border-radius: 6px;
+}
+.info-card ul + .semester-end {
+  margin-top: 1rem;
+}
+.semester-end strong {
+  background: #fbbf24;
+  color: #1a1a1a;
+  border-radius: 999px;
+  padding: 0.1rem 0.8rem;
+  font-size: 1.3rem;
+}
+.percent {
+  font-size: 4.4rem;
+  font-weight: 900;
+  line-height: 1;
+  margin: 0.4rem 0 1rem;
+}
+.progress {
+  height: 1.2rem;
+  background: #e5e5e5;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-bar {
+  height: 100%;
+  background: #1a1a1a;
+  border-radius: 999px;
+}
+.info-card .progress + p {
+  margin: 0.8rem 0 0;
+  font-size: 1.3rem;
+  color: #555;
+}
+@media screen and (max-width: 480px) {
+  .info-row {
+    flex-direction: column;
+  }
+}
+
+.todoapp > .info-row {
+  max-width: none;
+}
