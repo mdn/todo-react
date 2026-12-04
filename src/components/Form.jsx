@@ -75,6 +75,7 @@ function Form(props) {
           <option value="퀴즈">퀴즈</option>
           <option value="과제">과제</option>
           <option value="팀플">팀플</option>
+          <option value="발표">발표</option>
           <option value="기타">기타</option>
         </select>
       </div>
