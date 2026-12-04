@@ -375,6 +375,15 @@ body {
   }
 }
 
+body {
+  max-width: 80rem;
+}
+.todoapp > * {
+  max-width: 70rem;
+}
+.todoapp > .info-row {
+  max-width: none;
+}
 .info-row {
   display: flex;
   gap: 1.2rem;
@@ -460,6 +469,3 @@ body {
   }
 }
 
-.todoapp > .info-row {
-  max-width: none;
-}
