@@ -33,11 +33,6 @@ function Form(props) {
 
   return (
     <form onSubmit={handleSubmit}>
-      <h2 className="label-wrapper">
-        <label htmlFor="new-todo-input" className="label__lg">
-          일정을 추가하세요.
-        </label>
-      </h2>
 
       <div className="form-row">
         <div className="form-group">
