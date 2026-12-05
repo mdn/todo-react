@@ -469,3 +469,59 @@ body {
   }
 }
 
+.todoapp > .calendar-card {
+  max-width: none;
+}
+.calendar-card {
+  border: 2px solid #4d4d4d;
+  border-radius: 8px;
+  padding: 1.4rem 1.6rem;
+  font-size: 1.4rem;
+}
+.calendar-card h2 {
+  margin: 0 0 1rem;
+  font-size: 1.7rem;
+}
+.fc .fc-toolbar-title {
+  font-size: 1.8rem;
+}
+.fc .fc-button {
+  background: #fff;
+  color: #4d4d4d;
+  border: 2px solid #4d4d4d;
+  border-radius: 6px;
+  padding: 0.2rem 0.8rem;
+  font-size: 1.3rem;
+  box-shadow: none;
+}
+.fc .fc-button:hover {
+  background: #4d4d4d;
+  color: #fff;
+}
+.fc .fc-button-primary:disabled {
+  background: #fff;
+  color: #4d4d4d;
+  opacity: 0.4;
+}
+.fc .fc-daygrid-day-number,
+.fc .fc-col-header-cell-cushion {
+  color: inherit;
+  text-decoration: none;
+  font-size: 1.3rem;
+}
+.fc .fc-day-sun {
+  color: #c53030;
+}
+.fc .fc-day-sat {
+  color: #1d4ed8;
+}
+.fc .fc-day-today {
+  background: #fff7e0 !important;
+}
+.fc-event {
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.event-done .fc-event-title {
+  text-decoration: line-through;
+}
