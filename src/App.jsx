@@ -131,7 +131,7 @@ function App(props) {
     }
   }
 
-  // PATCH : 완료 상태 변경
+    // PUT : 완료 상태 변경
   async function toggleTaskCompleted(id) {
     try {
       const task = tasks.find((task) => task.id === id);
@@ -139,11 +139,12 @@ function App(props) {
       if (!task) return;
 
       const response = await fetch(`${API_URL}/${id}`, {
-        method: "PATCH",
+        method: "PUT",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
+          ...task,
           completed: !task.completed,
         }),
       });
